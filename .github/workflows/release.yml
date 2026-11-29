@@ -77,7 +77,7 @@ jobs:
             dist
           dpkg-deb -I "dist/termux-sync_${{ steps.version.outputs.version }}_${{ matrix.arch }}.deb"
       - name: Upload deb
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: deb-${{ matrix.arch }}
           path: dist/*.deb
