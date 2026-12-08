@@ -39,7 +39,7 @@ cat > "$STAGE/DEBIAN/control" <<EOF
 Package: termux-sync
 Version: $VERSION
 Architecture: $ARCH
-Maintainer: Ronald Sloan (for termux) <xkiller1177@gmail.com>
+Maintainer: Ronald Sloan <xkiller1177@gmail.com>
 Installed-Size: $INSTALLED_SIZE
 Depends: dpkg
 Section: utils

@@ -327,29 +327,16 @@ pub fn normalize_date(text: &str) -> String {
         .replace('T', " ")
 }
 
-/// Removes control characters except newline and tab, borrowing when the text is already clean.
+/// Removes ANSI escapes and control characters except newline and tab.
 #[must_use]
 pub fn strip_controls(text: &str) -> Cow<'_, str> {
-    if !text
-        .chars()
-        .any(|ch| ch.is_control() && !matches!(ch, '\n' | '\t'))
-    {
-        return Cow::Borrowed(text);
-    }
-    Cow::Owned(
-        text.chars()
-            .filter(|ch| !ch.is_control() || matches!(ch, '\n' | '\t'))
-            .collect(),
-    )
+    crate::core::text::strip_controls(text)
 }
 
-/// Removes every control character, for text that must fit one terminal line.
+/// Removes ANSI escapes and every control character, for one terminal line.
 #[must_use]
 pub fn strip_line_controls(text: &str) -> Cow<'_, str> {
-    if !text.chars().any(char::is_control) {
-        return Cow::Borrowed(text);
-    }
-    Cow::Owned(text.chars().filter(|ch| !ch.is_control()).collect())
+    crate::core::text::strip_line_controls(text)
 }
 
 /// Reads a backup summary from a manifest value.
@@ -714,23 +701,7 @@ fn string_field(value: &Value, key: &str, default: &str) -> String {
 }
 
 fn strip_ansi(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    let mut chars = text.chars().peekable();
-    while let Some(ch) = chars.next() {
-        if ch != '\u{1b}' {
-            out.push(ch);
-            continue;
-        }
-        if chars.peek() == Some(&'[') {
-            chars.next();
-            for next in chars.by_ref() {
-                if next.is_ascii_alphabetic() {
-                    break;
-                }
-            }
-        }
-    }
-    out
+    crate::core::text::strip_ansi(text).into_owned()
 }
 
 #[cfg(test)]
@@ -984,14 +955,14 @@ mod task15_tests {
 
     #[test]
     fn strips_escape_sequences_from_labels_and_logs() {
-        assert_eq!(strip_controls("ok\u{1b}[31mred\u{1b}[0m"), "ok[31mred[0m");
+        assert_eq!(strip_controls("ok\u{1b}[31mred\u{1b}[0m"), "okred");
         assert_eq!(strip_controls("a\u{0007}b"), "ab");
         let backup = parse_manifest(&serde_json::json!({
             "name": "termux_backup_x",
             "label": "x\u{1b}]0;pwned\u{0007}"
         }))
         .unwrap();
-        assert!(!backup.label.contains('\u{1b}'));
+        assert_eq!(backup.label, "x");
     }
 
     #[test]

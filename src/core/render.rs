@@ -10,7 +10,7 @@ use crate::core::events;
 use crate::core::fmt;
 use crate::core::paths;
 use crate::core::term;
-use crate::core::text::py_str;
+use crate::core::text::{py_str, strip_line_controls};
 
 const BANNER: &str = r"
   ████████╗███████╗██████╗ ███╗   ███╗██╗   ██╗██╗  ██╗
@@ -23,6 +23,7 @@ const BANNER: &str = r"
 
 fn canonical_line(line: &str) -> String {
     const BOX_CHARS: &str = "─═╭╮╰╯├┤┬┴┼│";
+    let line = strip_line_controls(line);
     let mut out = String::with_capacity(line.len());
     let mut index = 0usize;
     while index < line.len() {
@@ -97,6 +98,7 @@ pub fn print_line(text: &str) {
 /// Write `text` verbatim without stripping or adding a newline, to stderr while
 /// events are enabled and to stdout otherwise.
 pub fn print_raw(text: &str) {
+    let text = strip_line_controls(text);
     if events::enabled() {
         let mut stream = std::io::stderr().lock();
         let _ = write!(stream, "{text}");
@@ -420,5 +422,14 @@ mod tests {
     #[test]
     fn leaves_unknown_brackets_alone() {
         assert_eq!(canonical_line("[note] keep"), "[note] keep");
+    }
+
+    #[test]
+    fn strips_terminal_escape_sequences_from_fields() {
+        assert_eq!(canonical_line("Label \u{1b}[31mred\u{1b}[0m"), "Label red");
+        assert_eq!(
+            canonical_line("\u{1b}]8;;https://example.com\u{7}name\u{1b}]8;;\u{7}"),
+            "name"
+        );
     }
 }

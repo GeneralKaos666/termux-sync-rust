@@ -1801,7 +1801,7 @@ mod tests {
         .unwrap();
         assert!(matches!(
             event,
-            Event::PackageDiff { ref packages, .. } if packages == &["[31mgit".to_string(), "vim".to_string()]
+            Event::PackageDiff { ref packages, .. } if packages == &["git".to_string(), "vim".to_string()]
         ));
     }
 
