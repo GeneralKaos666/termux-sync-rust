@@ -1,7 +1,7 @@
 # termux-sync-tui
 
-Ratatui dashboard around the released `termux-sync` CLI. It is part of the Rust
-release and ships with the `termux-sync` binary.
+Ratatui dashboard around the official `termux-sync` CLI. The `termux-sync-tui`
+binary is standalone and requires a CLI build that supports `--json-events`.
 
 It never reimplements backup logic. Read-only views come from
 `~/.config/termux-sync/config.json`, local `manifest.json` files, and

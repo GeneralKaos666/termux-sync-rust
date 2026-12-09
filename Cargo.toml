@@ -1,20 +1,19 @@
 [package]
-name = "termux-sync"
-version = "2.0.0"
+name = "termux-sync-tui"
+version = "0.1.0"
 edition = "2024"
 rust-version = "1.100"
 license = "MIT"
-description = "Back up and restore a Termux environment across devices"
+description = "Ratatui frontend for the termux-sync CLI"
 repository = "https://github.com/GeneralKaos666/termux-sync-rust"
 readme = "README.md"
-keywords = ["termux", "android", "backup", "restore", "cli"]
-categories = ["command-line-utilities", "filesystem"]
-publish = true
+keywords = ["termux", "android", "backup", "tui"]
+categories = ["command-line-utilities"]
+publish = false
 include = [
     "src/**",
     "examples/**",
     "tests/**",
-    "app-cases/**",
     "fixtures/**",
     "README.md",
     "LICENSE",
@@ -24,10 +23,6 @@ include = [
 [lib]
 name = "termux_sync"
 path = "src/lib.rs"
-
-[[bin]]
-name = "termux-sync"
-path = "src/bin/termux-sync.rs"
 
 [[bin]]
 name = "termux-sync-tui"
@@ -53,7 +48,6 @@ libc = "0.2"
 unicode-width = "0.2"
 
 [dev-dependencies]
-trycmd = "1"
 tempfile = "3"
 sha2 = "0.10"
 tar = { version = "0.4", default-features = false }

@@ -195,7 +195,7 @@ fn handoff(terminal: &mut DefaultTerminal, app: &mut App, argv: &[String]) -> io
 fn print_help(program: &str) {
     println!(
         "{program} {VERSION}
-Ratatui dashboard wrapper for the termux-sync CLI (spike).
+Ratatui dashboard for the termux-sync CLI.
 
 Usage: {program}
 

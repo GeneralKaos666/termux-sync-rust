@@ -6,7 +6,6 @@ on:
       - "src/**"
       - "tests/**"
       - "examples/**"
-      - "app-cases/**"
       - "fixtures/**"
       - "Cargo.toml"
       - "Cargo.lock"
@@ -19,7 +18,6 @@ on:
       - "src/**"
       - "tests/**"
       - "examples/**"
-      - "app-cases/**"
       - "fixtures/**"
       - "Cargo.toml"
       - "Cargo.lock"
@@ -82,14 +80,3 @@ jobs:
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
       - name: Build release binaries
         run: cargo build --locked --release --bins
-
-  package:
-    name: Package
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
-      - name: List package
-        run: cargo package --list --locked
-      - name: Check publish
-        run: cargo publish --dry-run --locked

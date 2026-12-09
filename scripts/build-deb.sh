@@ -17,7 +17,6 @@ case "$ARCH" in
     *) echo "unsupported arch: $ARCH" >&2; exit 2 ;;
 esac
 
-test -x "$BIN_DIR/termux-sync"
 test -x "$BIN_DIR/termux-sync-tui"
 test -f "$ROOT/README.md"
 test -f "$ROOT/LICENSE"
@@ -26,17 +25,16 @@ STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
 PREFIX_DIR="$STAGE/data/data/com.termux/files/usr"
-mkdir -p "$PREFIX_DIR/bin" "$PREFIX_DIR/share/doc/termux-sync" "$STAGE/DEBIAN"
+mkdir -p "$PREFIX_DIR/bin" "$PREFIX_DIR/share/doc/termux-sync-tui" "$STAGE/DEBIAN"
 
-install -m755 "$BIN_DIR/termux-sync" "$PREFIX_DIR/bin/termux-sync"
 install -m755 "$BIN_DIR/termux-sync-tui" "$PREFIX_DIR/bin/termux-sync-tui"
-install -m644 "$ROOT/README.md" "$PREFIX_DIR/share/doc/termux-sync/README.md"
-install -m644 "$ROOT/LICENSE" "$PREFIX_DIR/share/doc/termux-sync/LICENSE"
+install -m644 "$ROOT/README.md" "$PREFIX_DIR/share/doc/termux-sync-tui/README.md"
+install -m644 "$ROOT/LICENSE" "$PREFIX_DIR/share/doc/termux-sync-tui/LICENSE"
 
 INSTALLED_SIZE="$(du -sk "$STAGE" | cut -f1)"
 
 cat > "$STAGE/DEBIAN/control" <<EOF
-Package: termux-sync
+Package: termux-sync-tui
 Version: $VERSION
 Architecture: $ARCH
 Maintainer: Ronald Sloan <xkiller1177@gmail.com>
@@ -45,9 +43,9 @@ Depends: dpkg
 Section: utils
 Priority: optional
 Homepage: https://github.com/GeneralKaos666/termux-sync-rust
-Description: Back up and restore a Termux environment across devices
+Description: Ratatui frontend for the termux-sync CLI
 EOF
 
 chmod 755 "$STAGE/DEBIAN"
 mkdir -p "$OUT_DIR"
-dpkg-deb --build --root-owner-group "$STAGE" "$OUT_DIR/termux-sync_${VERSION}_${ARCH}.deb"
+dpkg-deb --build --root-owner-group "$STAGE" "$OUT_DIR/termux-sync-tui_${VERSION}_${ARCH}.deb"

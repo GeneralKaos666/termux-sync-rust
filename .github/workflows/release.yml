@@ -75,7 +75,7 @@ jobs:
             "${{ steps.version.outputs.version }}" \
             "target/${{ matrix.rust_target }}/release" \
             dist
-          dpkg-deb -I "dist/termux-sync_${{ steps.version.outputs.version }}_${{ matrix.arch }}.deb"
+          dpkg-deb -I "dist/termux-sync-tui_${{ steps.version.outputs.version }}_${{ matrix.arch }}.deb"
       - name: Upload deb
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -137,5 +137,5 @@ jobs:
           set -euo pipefail
           tag="$GITHUB_REF_NAME"
           gh release view "$tag" >/dev/null 2>&1 || \
-            gh release create "$tag" --title "termux-sync $tag" --generate-notes
+            gh release create "$tag" --title "termux-sync-tui $tag" --generate-notes
           gh release upload "$tag" dist/* --clobber
