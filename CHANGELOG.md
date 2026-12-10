@@ -24,6 +24,13 @@ Version numbers follow [Semantic Versioning](https://semver.org/).
 ### Removed
 - The `termux-sync` CLI binary target, its recorded app cases, and its
   integration test suite.
+- The ported CLI core: backup, restore, archive, storage, maintenance, render,
+  config, manifest, logging, and the command dispatch now live only in the
+  official Python CLI. Only the text, filesystem, and error helpers the TUI
+  uses remain.
+- The CLI smoke examples and the dependencies only the port needed
+  (`bzip2`, `chrono`, `flate2`, `regex`, `sha2`, `tar`, `terminal_size`,
+  `ureq`, `xz2`).
 
 ### Fixed
 - `serde_json` is pinned to 1.0.157 or newer for RUSTSEC-2026-0649 and
