@@ -13,7 +13,7 @@ OUT_DIR="$4"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 case "$ARCH" in
-    aarch64|arm) ;;
+    aarch64) ;;
     *) echo "unsupported arch: $ARCH" >&2; exit 2 ;;
 esac
 
@@ -42,7 +42,7 @@ Installed-Size: $INSTALLED_SIZE
 Depends: dpkg
 Section: utils
 Priority: optional
-Homepage: https://github.com/GeneralKaos666/termux-sync-rust
+Homepage: https://github.com/GeneralKaos666/termux-sync-tui
 Description: Ratatui frontend for the termux-sync CLI
 EOF
 

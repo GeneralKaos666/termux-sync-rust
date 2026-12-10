@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/GeneralKaos666/termux-sync-rust/main/assets/logo.svg" alt="termux-sync logo" width="420">
+  <img src="https://raw.githubusercontent.com/GeneralKaos666/termux-sync-tui/main/assets/logo.svg" alt="termux-sync logo" width="420">
 
 [![Rust 1.100+](https://img.shields.io/badge/rust-1.100%2B-8a4b00?badge.svg)](https://www.rust-lang.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1b6b3a?badge.svg)](LICENSE)
@@ -22,7 +22,7 @@ confirmation.
 > that supports the flag.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/GeneralKaos666/termux-sync-rust/main/assets/tui.png" alt="termux-sync-tui dashboard with four backups, storage totals, and recent log lines" width="900">
+  <img src="https://raw.githubusercontent.com/GeneralKaos666/termux-sync-tui/main/assets/tui.png" alt="termux-sync-tui dashboard with four backups, storage totals, and recent log lines" width="900">
 </p>
 
 ## Features
@@ -52,7 +52,7 @@ Optional:
 
 ```bash
 pkg install rust git
-git clone https://github.com/GeneralKaos666/termux-sync-rust ~/termux-sync-tui
+git clone https://github.com/GeneralKaos666/termux-sync-tui ~/termux-sync-tui
 cd ~/termux-sync-tui
 bash install.sh
 ```
@@ -98,7 +98,7 @@ The deb build produces `termux-sync-tui_<version>_<arch>.deb` and installs only 
 ## Credits
 
 - Original CLI and backup format: [djunekz/termux-sync](https://github.com/djunekz/termux-sync)
-- TUI implementation: [GeneralKaos666/termux-sync-rust](https://github.com/GeneralKaos666/termux-sync-rust)
+- TUI implementation: [GeneralKaos666/termux-sync-tui](https://github.com/GeneralKaos666/termux-sync-tui)
 
 ## License
 
