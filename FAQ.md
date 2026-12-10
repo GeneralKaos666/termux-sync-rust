@@ -16,7 +16,7 @@ flag.
 
 ```bash
 pkg install rust git
-git clone https://github.com/GeneralKaos666/termux-sync-rust ~/termux-sync-tui
+git clone https://github.com/GeneralKaos666/termux-sync-tui ~/termux-sync-tui
 cd ~/termux-sync-tui
 bash install.sh
 ```

@@ -7,7 +7,18 @@ Version numbers follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+- Release builds and debs are `aarch64` only; the `arm` (armv7) deb is no
+  longer built, matching the apt repository's `Architectures: aarch64`.
+- Repository links in the README, FAQ, security policy, contributing guide and
+  issue templates point at `termux-sync-tui`.
+
+---
+
 ## [0.1.0] - 2026-12-08
+
 
 ### Changed
 - Renamed the package, binary, and deb to `termux-sync-tui`, reset the version
