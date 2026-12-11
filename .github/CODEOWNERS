@@ -1,0 +1,6 @@
+# CI, release and install files need a second pair of eyes.
+
+/.github/workflows/  @GeneralKaos666 @djunekz
+/scripts/            @GeneralKaos666 @djunekz
+/install.sh          @GeneralKaos666 @djunekz
+/cutover.sh          @GeneralKaos666 @djunekz
