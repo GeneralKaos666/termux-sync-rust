@@ -7,7 +7,18 @@ Version numbers follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+- Release builds and debs are `aarch64` only; the `arm` (armv7) deb is no
+  longer built, matching the apt repository's `Architectures: aarch64`.
+- Repository links in the README, FAQ, security policy, contributing guide and
+  issue templates point at `termux-sync-tui`.
+
+---
+
 ## [0.1.0] - 2026-12-08
+
 
 ### Changed
 - Renamed the package, binary, and deb to `termux-sync-tui`, reset the version
@@ -24,6 +35,13 @@ Version numbers follow [Semantic Versioning](https://semver.org/).
 ### Removed
 - The `termux-sync` CLI binary target, its recorded app cases, and its
   integration test suite.
+- The ported CLI core: backup, restore, archive, storage, maintenance, render,
+  config, manifest, logging, and the command dispatch now live only in the
+  official Python CLI. Only the text, filesystem, and error helpers the TUI
+  uses remain.
+- The CLI smoke examples and the dependencies only the port needed
+  (`bzip2`, `chrono`, `flate2`, `regex`, `sha2`, `tar`, `terminal_size`,
+  `ureq`, `xz2`).
 
 ### Fixed
 - `serde_json` is pinned to 1.0.157 or newer for RUSTSEC-2026-0649 and

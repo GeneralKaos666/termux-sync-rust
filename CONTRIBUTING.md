@@ -52,8 +52,8 @@ termux-sync is a Rust project. To work on it:
 
 ```bash
 pkg install rust git
-git clone https://github.com/GeneralKaos666/termux-sync-rust ~/termux-sync-rust
-cd ~/termux-sync-rust
+git clone https://github.com/GeneralKaos666/termux-sync-tui ~/termux-sync-tui
+cd ~/termux-sync-tui
 
 # Build both binaries
 bash install.sh

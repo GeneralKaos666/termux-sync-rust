@@ -15,7 +15,7 @@ Only the latest release of termux-sync receives security fixes. Older versions a
 
 Do not open a public GitHub issue for security vulnerabilities. Public disclosure before a fix is available puts other users at risk.
 
-To report a vulnerability, contact the maintainers privately by opening a [GitHub Security Advisory](https://github.com/GeneralKaos666/termux-sync-rust/security/advisories/new) on the repository. Describe the issue, the steps to reproduce it, and the potential impact. You will receive a response within 7 days.
+To report a vulnerability, contact the maintainers privately by opening a [GitHub Security Advisory](https://github.com/GeneralKaos666/termux-sync-tui/security/advisories/new) on the repository. Describe the issue, the steps to reproduce it, and the potential impact. You will receive a response within 7 days.
 
 If a fix is possible, the maintainers will prepare a patch and coordinate a disclosure timeline with you before releasing it.
 
